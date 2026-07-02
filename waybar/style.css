@@ -1,0 +1,136 @@
+/* =============================================================================
+ * Configuración Global
+ * ========================================================================= */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrains Mono", "FiraCode Nerd Font", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #0f111a; /* Tu fondo negro azulado */
+    color: #cdd6f4;            /* Tu texto claro */
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+/* =============================================================================
+ * Estilo Base para los Módulos (Efecto Pastilla / Pill)
+ * ========================================================================= */
+
+#workspaces,
+#network,
+#clock,
+#pulseaudio,
+#cpu,
+#memory,
+#temperature,
+#battery {
+    background-color: #1e2233; /* Un tono ligeramente más claro que el fondo para hacer contraste */
+    padding: 0px 12px;
+    margin: 4px 4px;
+    border-radius: 8px;        /* Acorde a tus 8px de Hyprland */
+    border: 1px solid rgba(137, 180, 250, 0.1); /* Sutil borde con tu azul de acento */
+}
+
+/* =============================================================================
+ * Módulos de la Izquierda (Workspaces & Network)
+ * ========================================================================= */
+
+#workspaces button {
+    padding: 0 5px;
+    color: #cdd6f4;
+    background-color: transparent;
+    border-bottom: 2px solid transparent;
+}
+
+/* Workspace activo */
+#workspaces button.active {
+    color: #89b4fa;            /* Tu azul de acento */
+    border-bottom: 2px solid #89b4fa;
+}
+
+/* Workspace con ventanas abiertas (pero no enfocado) */
+#workspaces button.urgent {
+    color: #f38ba8;            /* Color de alerta estándar */
+    background-color: #1e1e2e;
+}
+
+#network {
+    color: #89b4fa;            /* Destacamos la red con tu azul */
+}
+
+#network.disconnected {
+    color: #f38ba8;
+}
+
+/* =============================================================================
+ * Módulo del Centro (Clock)
+ * ========================================================================= */
+
+#clock {
+    color: #cdd6f4;
+    font-weight: bold;
+    border: 1px solid #89b4fa; /* Resaltamos el reloj del centro con el azul */
+}
+
+/* =============================================================================
+ * Módulos de la Derecha (Stats & Hardware)
+ * ========================================================================= */
+
+#pulseaudio {
+    color: #89b4fa;
+}
+
+#pulseaudio.muted {
+    color: #6c7086;
+    background-color: #11111b;
+}
+
+#cpu {
+    color: #cdd6f4;
+}
+
+#memory {
+    color: #cdd6f4;
+}
+
+#temperature {
+    color: #cdd6f4;
+}
+
+#temperature.critical {
+    color: #f38ba8;
+}
+
+#battery {
+    color: #a6e3a1; /* Un verde suave por defecto para la batería */
+}
+
+#battery.charging, #battery.plugged {
+    color: #89b4fa; /* Azul cuando está cargando */
+}
+
+#battery.warning:not(.charging) {
+    color: #fab387; /* Naranja de advertencia */
+}
+
+#battery.critical:not(.charging) {
+    color: #f38ba8; /* Rojo crítico */
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Animación de parpadeo para batería baja */
+@keyframes blink {
+    to {
+        background-color: #f38ba8;
+        color: #0f111a;
+    }
+}

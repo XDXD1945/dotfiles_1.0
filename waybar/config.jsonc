@@ -1,0 +1,71 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+
+    // Orden de los módulos
+    "modules-left": ["hyprland/workspaces", "network"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "cpu", "memory", "temperature", "battery"],
+
+    // --- CONFIGURACIÓN DE MÓDULOS IZQUIERDA ---
+
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "persistent-workspaces": {
+            "*": 5,
+            "HDMI-A-1": 3
+        }
+    },
+
+    "network": {
+        "format-wifi": "{essid} ({signalStrength}%)",
+        "format-ethernet": "{ipaddr}/{cidr} 󰈀",
+        "format-disconnected": "󰤭"
+    },
+
+    // --- CONFIGURACIÓN DE MÓDULOS CENTRO ---
+
+    "clock": {
+	"interval": 1,    
+        "format": "{:%H:%M:%S}"
+    },
+
+
+    // --- CONFIGURACIÓN DE MÓDULOS DERECHA ---
+
+    "cpu": {  
+        "interval": 5,
+        "format": "{usage}% ",
+        "max-length": 10
+    },
+
+    "pulseaudio": {
+        "format": "{volume}% 󰕾",
+        "format-muted": "󰝟 Mute",
+        "on-click": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-click-right": "pactl set-sink-volume @DEFAULT_SINK@ -5%",
+        "scroll-step": 5
+    },
+
+    "memory": {
+        "interval": 10,
+        "format": "{used:0.1f}G/{total:0.1f}G "
+    },
+
+    "temperature": {
+        "format": "{temperatureC}°C ",
+	"interval": 10
+    },
+
+    "battery": {
+        "bat": "BAT0", // Si no aparece, prueba cambiarlo a BAT1 o BAT2
+        "interval": 60,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}%",
+        "max-length": 25
+    }
+}

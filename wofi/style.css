@@ -1,0 +1,68 @@
+/* --- Wofi Night Pastel Style --- */
+
+/* Ventana principal */
+window {
+    margin: 0px;
+    border: 2px solid #B4BEFE; /* Borde Lavender */
+    background-color: #1A1B26; /* Fondo Deep Midnight */
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
+}
+
+/* Contenedor de la entrada de texto */
+#outer-box {
+    margin: 10px;
+    border: none;
+    background-color: #1A1B26;
+}
+
+/* Caja de búsqueda */
+#input {
+    margin: 5px;
+    border: 1px solid #89B4FA; /* Borde Blue */
+    border-radius: 0px; /* Cuadrado */
+    padding: 10px;
+    background-color: #24283b; /* Un tono ligeramente más claro para el input */
+    color: #CDD6F4;
+}
+
+#input:focus {
+    border: 1px solid #F5C2E7; /* Cambia a Rose al escribir */
+}
+
+/* Contenedor de la lista de resultados */
+#scroll {
+    margin: 5px;
+    border: none;
+}
+
+/* Elementos de la lista */
+#entry {
+    margin: 2px 0px;
+    border: none;
+    padding: 10px;
+}
+
+/* Elemento seleccionado */
+#entry:selected {
+    background-color: #B4BEFE; /* Fondo Lavender al seleccionar */
+    border-radius: 0px; /* Mantener cuadrado */
+}
+
+/* Texto del elemento seleccionado */
+#entry:selected #text {
+    color: #1A1B26; /* Texto oscuro sobre el fondo pastel */
+    font-weight: bold;
+}
+
+/* Texto normal */
+#text {
+    margin: 2px;
+    border: none;
+    color: #CDD6F4;
+}
+
+/* Iconos (si los usas) */
+#img {
+    margin-right: 10px;
+}
